@@ -28,7 +28,7 @@ jobs:
       - name: Collect site files
         run: |
           mkdir _site
-          cp -r index.html 404.html robots.txt .nojekyll assets projects bwb _site/
+          cp -r index.html viewer.html 404.html robots.txt .nojekyll assets projects bwb _site/
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

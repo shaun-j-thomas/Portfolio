@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<script>try{var t=new URLSearchParams(location.search).get("theme")||localStorage.getItem("sjt-theme-v2");document.documentElement.dataset.theme=(t==="dark")?"dark":"light"}catch(e){}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f2f9fa">
+<meta name="robots" content="noindex, nofollow">
+<title>Document, Shaun John Thomas</title>
+<link rel="icon" type="image/png" href="assets/img/misc/favicon.png">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+  .vbar{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 24px;background:var(--navbg);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .vbar a{text-decoration:none}
+  .vbar .back{display:inline-flex;align-items:center;gap:8px;color:var(--ash);font-size:.9rem}
+  .vbar .back:hover{color:var(--powder)}
+  .vbar h1{font-size:1rem;font-weight:700;font-variation-settings:"wdth" 112;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;text-align:center}
+  .vbar .dl{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:.84rem;color:var(--ash)}
+  .vbar .dl:hover{color:var(--powder);border-color:var(--powder)}
+  .pages{width:min(980px,100% - 32px);margin:24px auto 60px;display:grid;gap:18px}
+  .pages canvas{width:100%;height:auto;display:block;background:#fff;border-radius:6px;box-shadow:0 0 0 1px var(--line),0 12px 40px -20px rgba(0,0,0,.35)}
+  .status{text-align:center;color:var(--ash);padding:60px 16px}
+  .status a{color:var(--powder);font-weight:600}
+  @media(max-width:520px){.vbar{padding:10px 16px}.vbar .back span,.vbar .dl span{display:none}}
+</style>
+</head>
+<body>
+<header class="vbar">
+  <a class="back" href="index.html" id="back"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Back to the portfolio</span></a>
+  <h1 id="title">Loading…</h1>
+  <a class="dl" id="dl" href="#" download><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v9M4 7l4 4 4-4M3 14h10" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Download</span></a>
+</header>
+<main class="pages" id="pages" aria-live="polite"><p class="status" id="status">Loading the document…</p></main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+(() => {
+  // only these documents can be shown, so the page cannot be pointed at arbitrary files
+  const DOCS = {
+    cv: { file: 'assets/files/Shaun-John-Thomas-CV.pdf', title: 'CV, Shaun John Thomas' },
+    portfolio: { file: 'assets/files/Shaun_John_Thomas_Portfolio.pdf', title: 'Engineering portfolio, Shaun John Thomas' },
+    propulsion: { file: 'assets/files/Shaun_John_Thomas_BWB_Propulsion_Review.pdf', title: 'BWB Propulsion Review, Shaun John Thomas' }
+  };
+  const key = new URLSearchParams(location.search).get('doc');
+  const doc = DOCS[key] || DOCS.cv;
+  const pages = document.getElementById('pages'), status = document.getElementById('status');
+  document.title = doc.title; document.getElementById('title').textContent = doc.title;
+  document.getElementById('dl').href = doc.file;
+  if (document.referrer && new URL(document.referrer).origin === location.origin) document.getElementById('back').href = document.referrer;
+
+  const fail = () => { status.innerHTML = 'This document could not be shown here. <a href="' + doc.file + '">Open the PDF directly</a>.'; };
+  if (!window.pdfjsLib) return fail();
+  pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+  let pdf = null, lastW = 0, job = 0;
+  async function render() {
+    const w = pages.clientWidth; if (!pdf || Math.abs(w - lastW) < 40) return; lastW = w;
+    const my = ++job, dpr = Math.min(devicePixelRatio || 1, 2);
+    const canvases = [];
+    for (let n = 1; n <= pdf.numPages; n++) {
+      const page = await pdf.getPage(n); if (my !== job) return;
+      const base = page.getViewport({ scale: 1 }), vp = page.getViewport({ scale: (w / base.width) * dpr });
+      const c = document.createElement('canvas'); c.width = Math.floor(vp.width); c.height = Math.floor(vp.height);
+      c.setAttribute('role', 'img'); c.setAttribute('aria-label', doc.title + ', page ' + n + ' of ' + pdf.numPages);
+      await page.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise; if (my !== job) return;
+      if (n === 1) pages.replaceChildren(); pages.append(c); canvases.push(c);
+    }
+  }
+  pdfjsLib.getDocument(doc.file).promise.then(p => { pdf = p; render(); }).catch(fail);
+  let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(render, 250); });
+})();
+</script>
+</body>
+</html>
