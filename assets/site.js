@@ -6,8 +6,8 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const ROOT = document.body.dataset.root || './';
 const PAGE = document.body.dataset.page || 'home';
-const CV = ROOT + 'viewer.html?doc=cv';
-const PORTFOLIO = ROOT + 'viewer.html?doc=portfolio';
+const CV = ROOT + 'assets/files/Shaun-John-Thomas-CV.pdf';
+const PORTFOLIO = ROOT + 'assets/files/Shaun_John_Thomas_Portfolio.pdf';
 
 const PROJECTS = [
   { id: 'bwb', n: '01', title: 'Blended Wing Body UAV', short: 'BWB UAV dissertation', line: 'Winglet cant angle and yaw stability, validated with CFD', when: '2026 to 2027' },
