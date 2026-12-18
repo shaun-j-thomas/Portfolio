@@ -98,7 +98,7 @@ const stages = [
   ['Design', ['SolidWorks (CSWA)', 'Onshape', 'GD&T', 'Design for manufacture'], `StrathAIS: the interface that takes the main parachute opening load into the motor bay. <a href="${P}strathais.html">See the bulkhead</a>`],
   ['Simulate', ['ANSYS Fluent', 'Fluent Meshing', 'ANSYS Mechanical', 'ARCHIE-WeSt HPC', 'Slurm'], `R2S: a 5.24M cell conjugate heat transfer model showing regen cooling alone would melt the throat. <a href="${P}r2s.html">See the CFD</a>`],
   ['Verify and validate', ['Mesh studies and GCI', 'Wind tunnel comparison', 'Published polars', 'Hand checks'], `BWB: Transition SST matched NASA tunnel Cnβ within 11%, where standard SST was 46% low. <a href="${P}bwb.html#validation">See the validation</a>`],
-  ['Build and test', ['Composite wet layup', 'CNC machining', 'FDM printing', 'Pyrotechnic ground tests', 'Root-cause diagnosis'], `Team Ignition: traced an avionics dropout to a connector softening under motor heat and led the fix. <a href="${P}ignition.html">See Pioneer</a>`]
+  ['Build and test', ['Composite wet layup', 'CNC machining', 'FDM printing', 'Pyrotechnic ground tests', 'Root-cause diagnosis'], `Team Ignition: led the root-cause analysis and fix after an avionics connector heated and failed on the launch pad. <a href="${P}ignition.html">See Pioneer</a>`]
 ];
 const ring = $('#ring');
 if (ring) {
@@ -108,9 +108,13 @@ if (ring) {
     const d = `M${x0} ${y0}A${RR} ${RR} 0 0 1 ${x1} ${y1}`;
     const arc = document.createElementNS(NS, 'path'); arc.setAttribute('d', d); arc.setAttribute('class', 'arc');
     const hit = document.createElementNS(NS, 'path'); hit.setAttribute('d', d); hit.setAttribute('class', 'hit'); hit.setAttribute('tabindex', '0'); hit.setAttribute('role', 'button'); hit.setAttribute('aria-label', s[0]);
-    const [tx, ty] = pt((a0 + a1) / 2, RR + 30), label = document.createElementNS(NS, 'text');
-    label.setAttribute('x', tx); label.setAttribute('y', ty + 5);
-    label.setAttribute('text-anchor', Math.abs(tx) < 20 ? 'middle' : tx > 0 ? 'start' : 'end'); label.textContent = s[0];
+    // labels sit outside the ring; long ones wrap onto two lines so they stay inside the viewBox on phones
+    const [tx, ty] = pt((a0 + a1) / 2, RR + 28), label = document.createElementNS(NS, 'text');
+    const words = s[0].split(' '), lines = words.length > 2 ? [words.slice(0, 2).join(' '), words.slice(2).join(' ')] : words.length === 2 && s[0].length > 12 ? words : [s[0]];
+    const top = ty < -40, mid = Math.abs(tx) < 20;
+    label.setAttribute('text-anchor', mid ? 'middle' : tx > 0 ? 'start' : 'end');
+    const ly = mid ? (ty > 0 ? ty + 14 : ty - 6) : top ? ty - (lines.length - 1) * 20 : ty - (lines.length - 1) * 10 + 6;
+    lines.forEach((ln, k) => { const t = document.createElementNS(NS, 'tspan'); t.setAttribute('x', tx); t.setAttribute('y', ly + k * 20); t.textContent = ln; label.append(t); });
     ring.append(arc, label, hit);
     const go = () => setStage(i);
     hit.addEventListener('click', go); hit.addEventListener('pointerenter', go); hit.addEventListener('focus', go);

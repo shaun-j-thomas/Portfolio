@@ -1,9 +1,10 @@
 <!DOCTYPE html>
 <html lang="en-GB">
 <head>
-<script>try{var t=new URLSearchParams(location.search).get("theme")||localStorage.getItem("sjt-theme");if(t==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
+<script>try{var t=new URLSearchParams(location.search).get("theme")||localStorage.getItem("sjt-theme-v2");document.documentElement.dataset.theme=(t==="dark")?"dark":"light"}catch(e){}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f2f9fa">
 <title>Shaun John Thomas, aero-mechanical engineer</title>
 <meta name="description" content="Aero-mechanical engineering portfolio: blended wing body UAV, R2S rocket engine CFD and FEA, MH 45 aerofoil sweep, StrathAIS and Team Ignition rocketry.">
 <meta name="robots" content="noindex, nofollow">
@@ -20,7 +21,7 @@
 <meta name="twitter:title" content="Shaun John Thomas, aero-mechanical engineer">
 <meta name="twitter:description" content="Aero-mechanical engineering portfolio: blended wing body UAV, R2S rocket engine CFD and FEA, MH 45 aerofoil sweep, StrathAIS and Team Ignition rocketry.">
 <meta name="twitter:image" content="https://shaun-j-thomas.github.io/Portfolio/assets/img/og/home.jpg">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Shaun John Thomas","url":"https://shaun-j-thomas.github.io/Portfolio/","jobTitle":"Aero-Mechanical Engineering Student","affiliation":{"@type":"CollegeOrUniversity","name":"University of Strathclyde"},"address":{"@type":"PostalAddress","addressLocality":"Glasgow","addressCountry":"GB"},"email":"mailto:shaunjthomas.sjt@gmail.com","sameAs":["https://www.linkedin.com/in/shaun-john-thomas-0635652aa","https://github.com/shaun-j-thomas"],"knowsAbout":["Aerodynamics","CFD","FEA","UAV design","Rocketry","SolidWorks","ANSYS Fluent","ANSYS Mechanical"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Shaun John Thomas","url":"https://shaun-j-thomas.github.io/Portfolio/","jobTitle":"Aero-Mechanical Engineering Student","affiliation":{"@type":"CollegeOrUniversity","name":"University of Strathclyde"},"address":{"@type":"PostalAddress","addressLocality":"Glasgow","addressCountry":"GB"},"email":"mailto:shaunjthomas.sjt.b@gmail.com","sameAs":["https://www.linkedin.com/in/shaun-john-thomas-0635652aa"],"knowsAbout":["Aerodynamics","CFD","FEA","UAV design","Rocketry","SolidWorks","ANSYS Fluent","ANSYS Mechanical"]}</script>
 <link rel="stylesheet" href="assets/site.css">
 <link rel="preload" href="assets/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -31,8 +32,8 @@
 .pv:hover .ig .photo img{transform:scale(1.04)}
 .ig .rot{position:relative;background:#000;container-type:size;overflow:hidden}
 .ig .rot img{position:absolute;left:50%;top:50%;width:96cqh;max-width:none;transform:translate(-50%,-50%) rotate(-90deg)}
-:root[data-theme=light] .ig .rot{background:#fff}
-:root[data-theme=light] .ig .rot img{filter:invert(1)}
+:root:not([data-theme=dark]) .ig .rot{background:#fff}
+:root:not([data-theme=dark]) .ig .rot img{filter:invert(1)}
 .ig .st{position:absolute;left:58%;right:12px;display:flex;align-items:center;gap:8px;font-size:.74rem;color:var(--ash);opacity:0;transform:translateX(-6px);transition:opacity .3s,transform .3s var(--ease),color .3s}
 .ig .st::before{content:"";width:9px;height:9px;border-radius:50%;border:1.5px solid var(--poppy);flex:none}
 .ig .st.on{opacity:1;transform:none;color:var(--bone)}
@@ -40,7 +41,7 @@
 .ig .sweep{position:absolute;left:50%;right:0;height:2px;background:var(--powder);box-shadow:0 0 16px 2px var(--powder);top:var(--sy,0%);opacity:0;transition:opacity .2s}
 .pv.live .ig .sweep{opacity:1}
 .massline{display:flex;align-items:baseline;gap:12px;margin-top:20px}
-.massline b{font-size:clamp(2.6rem,6vw,4.4rem);font-weight:800;font-variation-settings:"wdth" 125;line-height:.9;color:var(--poppy);letter-spacing:-.03em}
+.massline b{font-size:clamp(2rem,4vw,3rem);font-weight:800;font-variation-settings:"wdth" 125;line-height:.9;color:var(--poppy);letter-spacing:-.03em}
 .massline span{color:var(--ash);font-size:.86rem;max-width:22ch;line-height:1.35}
 </style>
 </head>
@@ -99,7 +100,6 @@
       <a class="pv reveal" id="pv-bwb" href="projects/bwb.html" data-veil="Blended Wing Body UAV">
         <div class="pv-media" data-peek>
           <img class="layer" src="assets/img/bwb/01_bwb_hero_render.webp" alt="Render of the 1.5 m rudderless blended wing body UAV" data-cap="The aircraft, 1.5 m span, no rudder">
-          <img class="layer contain" src="assets/img/bwb/02_cant_angle_diagram.webp" alt="Front view of wingtip fins at several cant angles" data-cap="The variable: wingtip fin cant angle">
           <img class="layer contain" src="assets/img/bwb/06_xflr5_vlm_sizing.webp" alt="XFLR5 vortex lattice model used for sizing" data-cap="Sized and trimmed in XFLR5">
           <img class="layer contain" src="assets/img/bwb/08_crm_skin_friction_sst_vs_tsst.webp" alt="Skin friction on the NASA CRM, SST against Transition SST" data-cap="Validated on the NASA CRM first">
           <img class="layer contain" src="assets/img/bwb/09_crm_derivatives_vs_tunnel.webp" alt="Sideslip derivatives against wind tunnel data" data-cap="Transition SST within 11% of the tunnel">
@@ -133,7 +133,7 @@
           <h3 class="kin">R2S Combustion Chamber V3</h3>
           <p class="brief">Conjugate heat transfer CFD and structural FEA of a <strong>3D-printed aluminium</strong>, regen-cooled N₂O/IPA engine. The thermal model showed the fuel alone <strong>cannot keep the throat from melting</strong>, which moved the design to film cooling.</p>
           <div class="pv-stats">
-            <div><b class="num hot">888 °C</b>peak wall, regen only. AlSi10Mg melts near 570 °C</div>
+            <div><b class="num hot">888 °C</b>peak wall in a first-pass test model, regen only</div>
             <div><b class="num">0.014%</b>energy balance at convergence</div>
             <div><b class="num">0.1%</b>FEA hoop stress against hand calculation</div>
           </div>
@@ -228,7 +228,7 @@
   <div class="wrap about">
     <div>
       <p class="eyebrow"><span class="idx">About</span><span>Glasgow, Scotland</span></p>
-      <h2 class="kin" style="margin-top:14px">Why before how</h2>
+      <h2 class="kin" style="margin-top:14px">About me</h2>
       <div class="bio">
         <p class="big">I'm a final-year BEng Aero-Mechanical Engineering student at the University of Strathclyde, working across aerodynamics, structural design and manufacture.</p>
         <p>I like learning the reasoning behind every process, whatever the field, and working out how to fix what's broken. If I had to name what I enjoy most, it's design optimisation and aircraft development.</p>
@@ -272,7 +272,7 @@
     <p class="lede">Every project here went round the same loop. Pick a stage to see the tools and where I used them.</p>
     <div class="loop">
       <div class="ring">
-        <svg viewBox="-200 -200 400 400" id="ring" role="group" aria-label="Design loop stages"></svg>
+        <svg viewBox="-285 -285 570 570" id="ring" role="group" aria-label="Design loop stages"></svg>
         <div class="core"><b id="core-n">Simulate</b><span>stage <span id="core-i">3</span> of 5, then round again</span></div>
       </div>
       <div class="stage-detail" aria-live="polite">
@@ -355,8 +355,8 @@
   <div class="wrap">
     <h2 class="kin">Available after <em>June 2027</em></h2>
     <div class="contact-row">
-      <a class="sl" href="mailto:shaunjthomas.sjt@gmail.com">shaunjthomas.sjt@gmail.com<svg class="u" viewBox="0 0 100 10" preserveAspectRatio="none"><path pathLength="1" d="M0 6 C 20 6, 28 1, 45 4 S 80 9, 100 3"/></svg></a>
-      <div class="hero-cta"><a class="btn hot" href="assets/files/Shaun-John-Thomas-CV.pdf" target="_blank" rel="noopener">View CV</a><a class="btn line" href="https://www.linkedin.com/in/shaun-john-thomas-0635652aa" target="_blank" rel="noopener">LinkedIn</a><a class="btn line" href="https://github.com/shaun-j-thomas" target="_blank" rel="noopener">GitHub</a></div>
+      <a class="sl" href="mailto:shaunjthomas.sjt.b@gmail.com">shaunjthomas.sjt.b@gmail.com<svg class="u" viewBox="0 0 100 10" preserveAspectRatio="none"><path pathLength="1" d="M0 6 C 20 6, 28 1, 45 4 S 80 9, 100 3"/></svg></a>
+      <div class="hero-cta"><a class="btn hot" href="assets/files/Shaun-John-Thomas-CV.pdf" target="_blank" rel="noopener">View CV</a><a class="btn line" href="https://www.linkedin.com/in/shaun-john-thomas-0635652aa" target="_blank" rel="noopener">LinkedIn</a></div>
     </div>
     <div class="foot"><nav aria-label="Projects" data-footnav></nav><span>© 2026 Shaun John Thomas</span></div>
   </div>

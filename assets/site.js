@@ -61,13 +61,12 @@ if (nav) {
 $$('[data-footnav]').forEach(el => {
   el.innerHTML = PROJECTS.map(p => `<a href="${href(p.id)}" data-veil="${p.title}">${p.n} ${p.short}</a>`).join('');
 });
-const SOCIAL = { linkedin: 'https://www.linkedin.com/in/shaun-john-thomas-0635652aa', github: 'https://github.com/shaun-j-thomas' };
+const SOCIAL = { linkedin: 'https://www.linkedin.com/in/shaun-john-thomas-0635652aa' };
 $$('.foot').forEach(f => {
   const row = document.createElement('div');
   row.className = 'foot2';
   row.innerHTML = `<span>Glasgow, Scotland</span>
     <a href="${SOCIAL.linkedin}" target="_blank" rel="noopener">LinkedIn ↗</a>
-    <a href="${SOCIAL.github}" target="_blank" rel="noopener">GitHub ↗</a>
     <a href="${CV}" target="_blank" rel="noopener">CV ↗</a>
     <button class="totop" type="button">Back to top <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14V2M3 7l5-5 5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>`;
   f.after(row);
@@ -106,15 +105,16 @@ if (np) {
                   <a href="${href(next.id)}" data-veil="${next.title}"><small>Next project, ${next.n} →</small><b>${next.title}</b></a>`;
 }
 
-/* ---------- theme ---------- */
-const themeBtn = $('#theme');
+/* ---------- theme: light by default, dark only when the visitor picks it ---------- */
+const themeBtn = $('#theme'), themeMeta = $('meta[name="theme-color"]');
 function applyTheme(light) {
   document.documentElement.dataset.theme = light ? 'light' : 'dark';
   if (themeBtn) themeBtn.querySelector('span').textContent = light ? 'Dark' : 'Light';
+  if (themeMeta) themeMeta.content = light ? '#f2f9fa' : '#111111';
   dispatchEvent(new CustomEvent('sjt-theme', { detail: { light } }));
 }
-applyTheme(document.documentElement.dataset.theme === 'light');
-if (themeBtn) themeBtn.onclick = () => { const l = document.documentElement.dataset.theme !== 'light'; applyTheme(l); try { localStorage.setItem('sjt-theme', l ? 'light' : 'dark'); } catch (e) {} };
+applyTheme(document.documentElement.dataset.theme !== 'dark');
+if (themeBtn) themeBtn.onclick = () => { const l = document.documentElement.dataset.theme === 'dark'; applyTheme(l); try { localStorage.setItem('sjt-theme-v2', l ? 'light' : 'dark'); } catch (e) {} };
 
 /* ---------- page transition (scan-line veil) ---------- */
 const veil = document.createElement('div');
@@ -140,16 +140,12 @@ document.addEventListener('click', e => {
 });
 addEventListener('pageshow', e => { if (e.persisted) veil.classList.remove('out', 'in'); });
 
-/* ---------- kinetic width + scroll progress ---------- */
-const kinHero = $('.hero h1.kin'), prog = $('.progress');
-let lastY = scrollY, vsm = 0;
-(function tick() {
-  const dy = scrollY - lastY; lastY = scrollY; vsm += (Math.abs(dy) - vsm) * 0.14;
-  // scroll-speed width, applied to the hero name only (other headings stay fixed so text never re-wraps mid-scroll)
-  if (!reduce && kinHero && scrollY < innerHeight * 1.2) kinHero.style.setProperty('--wdth', (125 - clamp(vsm * 1.5, 0, 63)).toFixed(1));
-  if (prog) prog.style.transform = `scaleX(${clamp(scrollY / (document.body.scrollHeight - innerHeight), 0, 1)})`;
-  requestAnimationFrame(tick);
-})();
+/* ---------- reading progress bar (project pages) ---------- */
+const prog = $('.progress');
+if (prog) {
+  const upd = () => { prog.style.transform = `scaleX(${clamp(scrollY / (document.body.scrollHeight - innerHeight), 0, 1)})`; };
+  addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); upd();
+}
 
 /* ---------- reveal on scroll ---------- */
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });

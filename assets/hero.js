@@ -208,7 +208,7 @@ function theme(light) {
   EDGE = light ? '#111111' : 'rgba(176,224,230,.9)'; HOT = light ? '#e53a3a' : '#FF4D4D';
   if (W) ctx.clearRect(0, 0, W, Hh);
 }
-theme(document.documentElement.dataset.theme === 'light');
+theme(document.documentElement.dataset.theme !== 'dark');
 addEventListener('sjt-theme', e => { theme(e.detail.light); if (reduce) still(); });
 let visible = true; new IntersectionObserver(e => visible = e[0].isIntersecting).observe(hero);
 addEventListener('resize', () => { resize(); if (reduce) still(); });

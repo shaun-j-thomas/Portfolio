@@ -165,20 +165,10 @@ $$('[data-sheet]').forEach(w => {
   pins.forEach(p => p.addEventListener('click', () => pick(+p.dataset.k))); pick(0);
 });
 
-/* ---------- BWB model: the real .glb over http, the embedded copy when opened as a local file ---------- */
-const BWB_GLB_URL = '../assets/files/bwb-dissertation.glb', BWB_FALLBACK = '../assets/bwb-model.js';
-window.bwbModelUrl = async () => {
-  if (location.protocol !== 'file:') return BWB_GLB_URL;
-  if (!window.BWB_GLB) await new Promise((ok, no) => { const s = document.createElement('script'); s.src = BWB_FALLBACK; s.onload = ok; s.onerror = no; document.head.append(s); });
-  return 'data:model/gltf-binary;base64,' + window.BWB_GLB;
-};
-
 /* ---------- 3D viewer, loaded on request ---------- */
-$$('[data-load3d]').forEach(btn => btn.addEventListener('click', async () => {
-  let src = btn.dataset.load3d; const alt = btn.dataset.alt || '3D model';
-  if (src === 'inline:bwb') {
-    try { src = await window.bwbModelUrl(); } catch (e) { btn.querySelector('span').textContent = 'Could not load the model.'; return; }
-  } else if (location.protocol === 'file:') { btn.querySelector('span').textContent = 'This model is too large to embed, so it needs the page served over http. Browsers block it from a local file.'; return; }
+$$('[data-load3d]').forEach(btn => btn.addEventListener('click', () => {
+  const src = btn.dataset.load3d, alt = btn.dataset.alt || '3D model';
+  if (location.protocol === 'file:') { btn.querySelector('span').textContent = '3D models only load when the site is served over http. Browsers block them from a local file.'; return; }
   btn.querySelector('span').textContent = 'Loading the model…';
   const go = () => { const mv = document.createElement('model-viewer'); mv.setAttribute('src', src); mv.setAttribute('alt', alt); mv.setAttribute('camera-controls', ''); mv.setAttribute('auto-rotate', ''); mv.setAttribute('shadow-intensity', '0.6'); mv.setAttribute('exposure', '1.05'); mv.style.marginTop = '34px'; btn.replaceWith(mv); };
   if (customElements.get('model-viewer')) return go();
