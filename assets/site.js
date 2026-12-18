@@ -7,6 +7,7 @@ const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const ROOT = document.body.dataset.root || './';
 const PAGE = document.body.dataset.page || 'home';
 const CV = ROOT + 'assets/files/Shaun-John-Thomas-CV.pdf';
+const PORTFOLIO = ROOT + 'assets/files/Shaun_John_Thomas_Portfolio.pdf';
 
 const PROJECTS = [
   { id: 'bwb', n: '01', title: 'Blended Wing Body UAV', short: 'BWB UAV dissertation', line: 'Winglet cant angle and yaw stability, validated with CFD', when: '2026 to 2027' },
@@ -42,7 +43,7 @@ if (nav) {
   drawer.className = 'drawer'; drawer.id = 'drawer';
   drawer.innerHTML = `<h3>Work</h3>${PROJECTS.map(p => `<a href="${href(p.id)}" data-veil="${p.title}"><span>${p.n}</span>${p.title}</a>`).join('')}
     <h3>Page</h3><a href="${home('#top')}">Home</a><a href="${home('#about')}">About</a><a href="${home('#skills')}">Skills</a><a href="${home('#journey')}">Journey</a><a href="${home('#contact')}">Contact</a>
-    <div class="row"><a class="btn hot" href="${CV}" target="_blank" rel="noopener" style="font-size:1rem;border:0">View CV</a></div>`;
+    <div class="row"><a class="btn hot" href="${CV}" target="_blank" rel="noopener" style="font-size:1rem;border:0">View CV</a><a class="btn line" href="${PORTFOLIO}" target="_blank" rel="noopener" style="font-size:1rem">Portfolio PDF</a></div>`;
   nav.after(drawer);
   const wb = $('#workbtn'), wm = $('#workmenu'), bg = $('#burger');
   const setMenu = o => { wb.setAttribute('aria-expanded', o); wm.classList.toggle('open', o); };
@@ -68,6 +69,7 @@ $$('.foot').forEach(f => {
   row.innerHTML = `<span>Glasgow, Scotland</span>
     <a href="${SOCIAL.linkedin}" target="_blank" rel="noopener">LinkedIn ↗</a>
     <a href="${CV}" target="_blank" rel="noopener">CV ↗</a>
+    <a href="${PORTFOLIO}" target="_blank" rel="noopener">Portfolio PDF ↗</a>
     <button class="totop" type="button">Back to top <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14V2M3 7l5-5 5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>`;
   f.after(row);
   row.querySelector('.totop').addEventListener('click', () => scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }));
