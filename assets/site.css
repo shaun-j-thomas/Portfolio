@@ -608,3 +608,10 @@ video.clip{width:100%;display:block;background:#fff}
 :root:not([data-theme=dark]) .hero-intro::before{background:radial-gradient(ellipse 62% 58% at 42% 50%,#eef8f9 0%,#eef8f9 46%,rgba(238,248,249,0) 100%)}
 @media(max-width:760px){.hero-intro::before{inset:-26px -16px -22px -16px;background:radial-gradient(ellipse 70% 62% at 50% 50%,var(--raven) 0%,var(--raven) 52%,transparent 100%)}
   :root:not([data-theme=dark]) .hero-intro::before{background:radial-gradient(ellipse 70% 62% at 50% 50%,#eef8f9 0%,#eef8f9 52%,rgba(238,248,249,0) 100%)}}
+
+/* same soft fade as .hero-intro, applied per text element (MH 45 hero) */
+.fade-bg{position:relative}
+.fade-bg::before{content:"";position:absolute;inset:-22px -44px;z-index:-1;pointer-events:none;
+  background:radial-gradient(closest-side,var(--raven) 0%,var(--raven) 58%,transparent 100%);opacity:.94}
+:root:not([data-theme=dark]) .fade-bg::before{background:radial-gradient(closest-side,#eef8f9 0%,#eef8f9 58%,rgba(238,248,249,0) 100%)}
+@media(max-width:760px){.fade-bg::before{inset:-16px -20px}}
