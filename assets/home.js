@@ -33,10 +33,8 @@ $$('[data-peek]').forEach(box => {
 
 /* 02 and 04: compare that follows the pointer */
 $$('[data-hovercmp]').forEach(box => {
-  const pv = box.closest('.pv'), out = $('[data-massout]', pv);
   function set(v) {
     v = clamp(v, 0, 100); box.style.setProperty('--x', v + '%');
-    if (out) out.textContent = v <= 3 ? '−50%+' : '−' + Math.round((100 - v) / 2) + '%';
   }
   set(50);
   track(box, x => set(x * 100), t => set(50 + 38 * Math.sin(t / 2600)));

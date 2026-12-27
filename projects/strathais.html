@@ -34,7 +34,7 @@
   <div class="wrap">
     <p class="crumbs"><a href="../index.html#work" data-veil="All work">Work</a><span>/</span><span>04 of 05</span><span class="badge">Launched</span></p>
     <h1 class="kin">StrathAIS: Nevis</h1>
-    <p class="sub">Design and FEA of the recovery interface and bulkhead that carry the main parachute deployment load, with over 50% of the bulkhead mass removed.</p>
+    <p class="sub">Design of the recovery interface and bulkhead that carry the main parachute opening load, refined from an initial concept using FEA.</p>
     <div class="p-meta">
       <div>Role<b>Airframe design engineer</b></div>
       <div>Team<b>StrathAIS, University of Strathclyde</b></div>
@@ -43,8 +43,8 @@
     <div class="stats">
       <div><b class="num">24,528 ft</b>apogee at Spaceport America</div>
       <div><b>Mach 1+</b>peak speed</div>
-      <div><b class="num hot">50%+</b>bulkhead mass removed</div>
-      <div><b>2.2+</b>ultimate factor of safety kept</div>
+      <div><b class="num">2.5 kN</b>parachute opening load</div>
+      <div><b class="num hot">479 → 381 g</b>bulkhead mass, concept to final</div>
       <div><b>8th</b>place, IREC 2026, 30,000 ft category</div>
     </div>
   </div>
@@ -56,7 +56,7 @@
     <ol>
       <li><a href="#mission">Requirements</a></li>
       <li><a href="#interface">Recovery interface</a></li>
-      <li><a href="#fea">FEA and mass reduction</a></li>
+      <li><a href="#fea">FEA-driven design</a></li>
       <li><a href="#build">Composites</a></li>
       <li><a href="#flight">Reviews and flight</a></li>
       <li><a href="#role">Contribution</a></li>
@@ -72,14 +72,14 @@
     <section id="interface">
       <h2><span class="n">02</span>Recovery interface</h2>
       <p>I designed the interface between the main parachute shock cord and the motor bay in SolidWorks: bulkhead geometry, U-bolt pass-throughs and the bolt pattern into the airframe, so the load reaches the body tube with no weak link.</p>
+      <figure style="max-width:620px"><div class="frame plate"><img src="../assets/img/legacy/strathais-bulkhead-assembly.webp" alt="CAD render of the recovery bulkhead assembly: circular bulkhead with a U-bolt on top, a central threaded rod and two standoffs below, and radial threaded holes for the airframe bolts" loading="lazy"></div><figcaption><b>Recovery bulkhead assembly.</b> U-bolt for the shock cord on top, connecting hardware below, and radial holes for the airframe bolts.</figcaption></figure>
     </section>
 
     <section id="fea">
-      <h2><span class="n">03</span>FEA and mass reduction</h2>
-      <p>Linear static FEA in ANSYS Mechanical across the peak deployment load cases, up to 30 g deceleration spikes. Stress concentrations at the U-bolt pass-throughs and the fastener shear ring were reinforced.</p>
-      <p>Low-stress regions were pocketed out of the CNC-milled 6061-T6 aluminium bulkhead and the bolt pattern was rebalanced, with each design change checked in FEA. Mass fell by over 50% with the ultimate factor of safety above 2.2.</p>
-      <figure><div class="frame plate"><img src="../assets/img/legacy/Optimization.webp" alt="FEA displacement on the original assembly and von Mises stress on the optimised bulkhead" loading="lazy"></div><figcaption><b>Before and after.</b> Displacement on the original assembly; von Mises stress on the optimised bulkhead.</figcaption></figure>
-      <button class="load3d" data-load3d="../assets/files/Z_ASSEM.glb" data-alt="3D CAD of the recovery interface and bulkhead assembly"><span>Open the 3D recovery assembly (14 MB)</span></button>
+      <h2><span class="n">03</span>FEA-driven design</h2>
+      <p>I started from an initial concept and ran linear static FEA in ANSYS Mechanical at the parachute opening load of around 2.5 kN (decelerations up to 30 g). The results showed which areas needed strengthening and where the weak points would have been.</p>
+      <p>After careful adjustments, each checked in FEA, the final design went from 479 g to 381 g, a reduction of 98 g.</p>
+      <figure><div class="frame plate"><img src="../assets/img/legacy/Optimization.webp" alt="FEA displacement on the initial assembly and von Mises stress on the final bulkhead" loading="lazy"></div><figcaption><b>Initial concept and final design.</b> Displacement on the initial assembly; von Mises stress on the final bulkhead.</figcaption></figure>
     </section>
 
     <section id="build">
@@ -97,7 +97,7 @@
       <h2><span class="n">06</span>Contribution</h2>
       <div class="cards">
         <article><span class="role">Led</span><h4>Interface design</h4><p>Bulkhead geometry and bolt pattern carrying the shock cord load into the motor bay.</p></article>
-        <article><span class="role">Led</span><h4>Design changes and FEA</h4><p>Linear static FEA under compression, gust bending and deployment loads. Over 50% mass removed.</p></article>
+        <article><span class="role">Led</span><h4>FEA-driven design</h4><p>Linear static FEA at the 2.5 kN opening load to find weak points and refine the design. 98 g lighter than the initial concept.</p></article>
         <article><span class="role c">Contributed</span><h4>Composite layup</h4><p>Glass and carbon fibre wet layup of the airframe tubes.</p></article>
         <article><span class="role">Led</span><h4>PDR and CDR</h4><p>Defended airframe margins and manufacturing process.</p></article>
       </div>

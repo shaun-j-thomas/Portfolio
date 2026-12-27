@@ -70,7 +70,8 @@
   <div class="hero-copy">
     <h1 class="kin"><span>Shaun John</span><span>Thomas</span></h1>
     <div class="hero-row">
-      <p>Aero-mechanical engineer at Strathclyde. I size aircraft and engines, simulate them, check the simulation against real data, then build them.</p>
+      <div class="hero-intro"><p>Aero-mechanical engineer at Strathclyde. I size aircraft and engines, simulate them, check the simulation against real data, then build them.</p>
+      <p class="seeking"><b>Looking for</b> graduate roles in aerospace, automotive, manufacturing or structural analysis · Glasgow, UK · from July 2027</p></div>
       <div class="hero-cta">
         <a class="btn hot" href="#work">See the work <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M3 9l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
         <a class="btn line" href="assets/files/Shaun-John-Thomas-CV.pdf" target="_blank" rel="noopener">View CV</a>
@@ -112,8 +113,8 @@
           <h3 class="kin">Blended Wing Body UAV</h3>
           <p class="brief">With no fin and no rudder, the wingtip fins are the only thing keeping this tailless UAV pointing straight. I'm measuring how their <strong>cant angle</strong> sets yaw and roll stability, using a Fluent method I first <strong>validated against NASA wind tunnel data</strong>.</p>
           <div class="pv-stats">
-            <div><b class="num hot">11%</b>Cnβ gap to the tunnel, down from 46% with standard SST</div>
-            <div><b class="num">23M</b>cell mesh, y+ below 0.5, run on HPC</div>
+            <div><b class="num hot">11%</b>off NASA wind tunnel data for yaw stability; standard CFD was 46% off</div>
+            <div><b class="num">23M</b>cell mesh, run on the university supercomputer</div>
             <div><b>03 / 06</b>stages done, cant angle sweep next</div>
           </div>
           <ul class="chips"><li>ANSYS Fluent</li><li>Fluent Meshing</li><li>XFLR5</li><li>ARCHIE-WeSt HPC</li><li>Python</li></ul>
@@ -134,9 +135,9 @@
           <h3 class="kin">R2S Combustion Chamber V3</h3>
           <p class="brief">Conjugate heat transfer CFD and structural FEA of a <strong>3D-printed aluminium</strong>, regen-cooled N₂O/IPA engine. The thermal model showed the fuel alone <strong>cannot keep the throat from melting</strong>, which moved the design to film cooling.</p>
           <div class="pv-stats">
-            <div><b class="num hot">888 °C</b>peak wall in a first-pass test model, regen only</div>
+            <div><b class="num hot">888 °C</b>predicted wall temperature, above the alloy's 570 °C melting point (test model)</div>
             <div><b class="num">0.014%</b>energy balance at convergence</div>
-            <div><b class="num">0.1%</b>FEA hoop stress against hand calculation</div>
+            <div><b class="num">0.1%</b>stress simulation against a hand calculation</div>
           </div>
           <ul class="chips"><li>ANSYS Fluent</li><li>ANSYS Mechanical</li><li>Conjugate heat transfer</li><li>NASA CEA</li><li>Python</li></ul>
           <span class="sl pv-go">Read the case study<svg class="arr" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 9h13M10 4l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><svg class="u" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M0 6 C 20 6, 28 1, 45 4 S 80 9, 100 3"/></svg></span>
@@ -154,9 +155,9 @@
           <h3 class="kin">MH 45 Aerofoil CFD Sweep</h3>
           <p class="brief">Before the 3D dissertation runs, I practised the whole workflow on the BWB's tip aerofoil. <strong>Eleven angles ran in parallel</strong> as an HPC job array, then I checked every coefficient against <strong>published XFOIL polars</strong>, and found where steady 2D RANS stops being trustworthy.</p>
           <div class="pv-stats">
-            <div><b class="num">−3%</b>lift slope difference to XFOIL</div>
+            <div><b class="num">−3%</b>lift difference from published reference data</div>
             <div><b class="num">11</b>cases, one Slurm array task each</div>
-            <div><b class="num hot">10°</b>where steady RANS stops converging</div>
+            <div><b class="num hot">10°</b>angle where the wing stalls and steady CFD stops being reliable</div>
           </div>
           <ul class="chips"><li>ANSYS Fluent</li><li>Transition SST</li><li>XFOIL</li><li>Slurm</li><li>Python</li></ul>
           <span class="sl pv-go">Read the case study<svg class="arr" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 9h13M10 4l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><svg class="u" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M0 6 C 20 6, 28 1, 45 4 S 80 9, 100 3"/></svg></span>
@@ -165,17 +166,17 @@
 
       <!-- 04 StrathAIS -->
       <a class="pv reveal" id="pv-strathais" href="projects/strathais.html" data-veil="StrathAIS: Nevis">
-        <div class="pv-media" data-hovercmp data-mass style="background:#fff">
-          <img class="layer contain" src="assets/bulkhead-before.png" alt="Original recovery assembly, displacement plot" style="background:#fff">
-          <img class="layer contain after" src="assets/bulkhead-after.png" alt="Optimised bulkhead, von Mises stress plot" style="background:#fff">
-          <span class="tag l">Original assembly</span><span class="tag r">Optimised bulkhead</span>
+        <div class="pv-media" data-hovercmp style="background:#fff">
+          <img class="layer contain" src="assets/bulkhead-before.png" alt="Initial recovery assembly concept, displacement plot" style="background:#fff">
+          <img class="layer contain after" src="assets/bulkhead-after.png" alt="Final bulkhead, von Mises stress plot" style="background:#fff">
+          <span class="tag l">Initial concept</span><span class="tag r">Final design</span>
           <div class="bar"></div>
         </div>
         <div class="pv-body">
           <p class="eyebrow"><span class="idx">04</span><span>StrathAIS, IREC 2026</span><span class="badge">Launched</span></p>
           <h3 class="kin">StrathAIS: Nevis</h3>
-          <p class="brief">Airframe design engineer on Strathclyde's supersonic rocket. I designed the interface that carries the <strong>main parachute opening load</strong> into the motor bay, then used FEA to cut away the material that was doing nothing.</p>
-          <div class="massline" aria-live="polite"><b class="num" data-massout>−25%</b><span>bulkhead mass. Sweep across the image to finish the optimisation.</span></div>
+          <p class="brief">Airframe design engineer on Strathclyde's supersonic rocket. I designed the interface that carries the <strong>main parachute opening load</strong> into the motor bay, then used FEA to find its weak points and refine it.</p>
+          <div class="massline"><b class="num">479 → 381 g</b><span>bulkhead mass, initial concept to final design</span></div>
           <div class="pv-stats">
             <div><b class="num">24,528 ft</b>apogee at Spaceport America</div>
             <div><b>Mach 1+</b>peak speed</div>

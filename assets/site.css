@@ -591,3 +591,10 @@ video.clip{width:100%;display:block;background:#fff}
   .p-hero .bg.photo::after{background:linear-gradient(180deg,rgba(17,17,17,.45) 0%,rgba(17,17,17,.78) 30%,var(--raven) 70%)}
   :root:not([data-theme=dark]) .p-hero .bg.photo::after{background:linear-gradient(180deg,rgba(242,249,250,.5) 0%,rgba(242,249,250,.82) 30%,var(--raven) 70%)}
 }
+
+/* "looking for" line in the home hero */
+.hero-intro{max-width:52ch}
+.hero-row .hero-intro p{max-width:none}
+.seeking{margin-top:14px;font-size:.92rem!important;color:var(--ash);border-left:3px solid var(--poppy);padding-left:12px;line-height:1.45}
+.seeking b{color:var(--bone);font-weight:700}
+@media(max-width:420px) and (max-height:740px){.hero-intro>p:first-child{display:none}.seeking{margin-top:0}}

@@ -88,13 +88,6 @@ $$('[data-tempstudy]').forEach(w => {
   r.addEventListener('input', () => set(+r.value)); set(+r.value);
 });
 
-/* ---------- compare sliders wired to a number ---------- */
-$$('.cmp[data-mass]').forEach(c => {
-  const out = $(c.dataset.mass);
-  c.addEventListener('cmp', e => { const v = e.detail; out.textContent = v <= 3 ? '−50%+' : '−' + Math.round((100 - v) / 2) + '%'; });
-  c.dispatchEvent(new CustomEvent('cmp', { detail: +$('input', c).value }));
-});
-
 /* ---------- MH 45: interactive polar ---------- */
 $$('[data-polar]').forEach(w => {
   if (!window.MH45) return;
