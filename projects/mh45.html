@@ -6,20 +6,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f2f9fa">
 <title>MH 45 Aerofoil CFD Sweep, Shaun John Thomas</title>
-<meta name="description" content="A 2D Fluent sweep of the MH 45 flying wing aerofoil, run as an HPC job array and checked against published XFOIL polars.">
+<meta name="description" content="A 2D Fluent sweep of the MH 45 flying wing aerofoil, run as an HPC job array and checked against XFOIL.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" type="image/png" href="../assets/img/misc/favicon.png">
 <link rel="canonical" href="https://shaun-j-thomas.github.io/Portfolio/projects/mh45.html">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://shaun-j-thomas.github.io/Portfolio/projects/mh45.html">
 <meta property="og:title" content="MH 45 Aerofoil CFD Sweep, Shaun John Thomas">
-<meta property="og:description" content="A 2D Fluent sweep of the MH 45 flying wing aerofoil, run as an HPC job array and checked against published XFOIL polars.">
+<meta property="og:description" content="A 2D Fluent sweep of the MH 45 flying wing aerofoil, run as an HPC job array and checked against XFOIL.">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image" content="https://shaun-j-thomas.github.io/Portfolio/assets/img/og/mh45.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="MH 45 Aerofoil CFD Sweep, Shaun John Thomas">
-<meta name="twitter:description" content="A 2D Fluent sweep of the MH 45 flying wing aerofoil, run as an HPC job array and checked against published XFOIL polars.">
+<meta name="twitter:description" content="A 2D Fluent sweep of the MH 45 flying wing aerofoil, run as an HPC job array and checked against XFOIL.">
 <meta name="twitter:image" content="https://shaun-j-thomas.github.io/Portfolio/assets/img/og/mh45.jpg">
 <link rel="stylesheet" href="../assets/site.css">
 <style>
@@ -65,7 +65,7 @@
     <div><b class="num">685k</b>Reynolds number on 0.5 m chord</div>
     <div><b class="num">11</b>angles, −4° to 16°, one HPC task each</div>
     <div><b class="num">336k</b>cell 2D mesh</div>
-    <div><b class="num">−3%</b>lift slope against published XFOIL data</div>
+    <div><b class="num">−3%</b>lift slope against my XFOIL run</div>
     <div><b class="num hot">74</b>max L/D, at 6°</div>
   </div>
 </div>
@@ -88,7 +88,7 @@
   <div>
     <section id="why">
       <h2><span class="n">01</span>Objective</h2>
-      <p>The full HPC and Fluent workflow was tested on the MH 45, the reflexed tip aerofoil of the <a href="bwb.html" data-veil="Blended Wing Body UAV" style="color:var(--powder)">BWB UAV</a>, before the 3D cases. Eleven angles of attack ran in parallel and were compared with published XFOIL data at the same Reynolds number.</p>
+      <p>The full HPC and Fluent workflow was tested on the MH 45, the reflexed tip aerofoil of the <a href="bwb.html" data-veil="Blended Wing Body UAV" style="color:var(--powder)">BWB UAV</a>, before the 3D cases. Eleven angles of attack ran in parallel and were compared with my own XFOIL run at the same Reynolds number, after checking XFOIL against published polars.</p>
       <p class="pull">Lift matched within about <em>5%</em> in the linear range. The comparison also showed where steady 2D RANS stops being reliable.</p>
     </section>
 
